@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>핑크홀릭 - 어른의 반짝임, 감성 잡화</title>
-<link rel="stylesheet" href="style.css?v=20261128-1434">
+<link rel="stylesheet" href="style.css?v=20261128-1446">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -458,6 +458,31 @@
   .promo-play[hidden] {
     display: none;
   }
+  /* 소리 없이 자동 재생될 때 보이는 "소리 켜기" 버튼 */
+  .promo-sound {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 1px solid rgba(226, 201, 143, 0.7);
+    border-radius: 18px;
+    background-color: rgba(10, 10, 10, 0.62);
+    color: #f1dfb2;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+  }
+  .promo-sound:hover {
+    background-color: rgba(10, 10, 10, 0.8);
+  }
+  .promo-sound[hidden] {
+    display: none;
+  }
   @keyframes play-pulse {
     0%, 100% { box-shadow: 0 0 0 8px rgba(246, 227, 176, 0.25), 0 14px 30px -8px rgba(0, 0, 0, 0.6); }
     50%      { box-shadow: 0 0 0 16px rgba(246, 227, 176, 0.08), 0 14px 30px -8px rgba(0, 0, 0, 0.6); }
@@ -811,7 +836,7 @@
   <a href="login.html" id="loginLink">로그인</a>
 </nav>
 
-<!-- 맨 위 슬라이드 : 1) 홍보영상  2) 가을 기획전 -->
+<!-- 맨 위 슬라이드 : 1) 홍보영상  2) 기획전 -->
 <section class="hero-slider" id="promo" aria-roledescription="carousel" aria-label="기획전 슬라이드">
   <div class="slides">
 
@@ -821,20 +846,21 @@
         <div class="promo-text">
           <p class="eyebrow">AUTUMN COLLECTION FILM</p>
           <h2>매일의 나를<br>조금 더 <em>빛나게</em></h2>
-          <p>핑크홀릭의 가을 기획전을 24초 영상에 담았습니다.<br>전 상품 19% 할인, 3만원 이상 무료배송.</p>
-          <a class="promo-link" href="#" onclick="goSlide(1); return false;">가을 기획전 보기</a>
+          <p>핑크홀릭의 기획전을 24초 영상에 담았습니다.<br>전 상품 19% 할인, 3만원 이상 무료배송.</p>
+          <a class="promo-link" href="#" onclick="goSlide(1); return false;">기획전 보기</a>
         </div>
         <div class="promo-video">
-          <video id="promoVideo" controls playsinline preload="none" poster="promo/promo-poster.jpg" aria-label="핑크홀릭 가을 기획전 홍보영상">
+          <video id="promoVideo" controls muted playsinline preload="none" poster="promo/promo-poster.jpg" aria-label="핑크홀릭 기획전 홍보영상">
             <source src="promo/pinkholic_promo.mp4" type="video/mp4">
           </video>
           <button class="promo-play" id="promoPlay" aria-label="홍보영상 재생" onclick="document.getElementById('promoVideo').play()"></button>
+          <button class="promo-sound" id="promoSound" hidden onclick="unmutePromo()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M17 9.5l4 5M21 9.5l-4 5"></path></svg>소리 켜기</button>
         </div>
       </div>
     </div>
 
-    <!-- 2) 가을 기획전 -->
-    <div class="slide banner" aria-roledescription="slide" aria-label="2 / 2 : 가을 기획전">
+    <!-- 2) 기획전 -->
+    <div class="slide banner" aria-roledescription="slide" aria-label="2 / 2 : 기획전">
       <!-- 반짝이는 별 (장식) -->
       <span class="sparkle s1" aria-hidden="true"></span>
       <span class="sparkle s2" aria-hidden="true"></span>
@@ -846,7 +872,7 @@
       <div class="banner-inner">
         <div class="banner-text">
           <p class="eyebrow">AUTUMN COLLECTION</p>
-          <h2>가을 기획전<br>전 상품 19% 할인</h2>
+          <h2>기획전<br>전 상품 19% 할인</h2>
           <p>오래 두고 쓰는 것들만 골랐습니다. 3만원 이상 무료배송.</p>
           <button onclick="document.getElementById('productList').scrollIntoView({ behavior: 'smooth' })">기획전 상품 보기</button>
         </div>
@@ -865,7 +891,7 @@
   <button class="slide-arrow next" aria-label="다음 슬라이드" onclick="goSlide(slideIndex + 1, true)"></button>
   <div class="slide-dots">
     <button class="on" aria-label="1번 슬라이드 : 홍보영상" aria-current="true" onclick="goSlide(0, true)"></button>
-    <button aria-label="2번 슬라이드 : 가을 기획전" onclick="goSlide(1, true)"></button>
+    <button aria-label="2번 슬라이드 : 기획전" onclick="goSlide(1, true)"></button>
     <button class="slide-pause" id="slidePause" aria-label="슬라이드 자동 넘김 멈추기" onclick="toggleAutoSlide()"></button>
   </div>
 </section>
@@ -932,9 +958,9 @@
   <div>&copy; 2026 PINKHOLIC</div>
 </footer>
 
-<script src="products.js?v=20261128-1434"></script>
+<script src="products.js?v=20261128-1446"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.min.js"></script>
-<script src="supabase.js?v=20261128-1434"></script>
+<script src="supabase.js?v=20261128-1446"></script>
 <script>
   // 지금 선택된 카테고리를 기억해 둡니다.
   var currentCategory = "전체";
@@ -1047,7 +1073,7 @@
   }
 
   // 페이지를 열면 상품을 그립니다.
-  /* ===== 맨 위 슬라이드 (1: 홍보영상, 2: 가을 기획전) =====
+  /* ===== 맨 위 슬라이드 (1: 홍보영상, 2: 기획전) =====
      - SLIDE_DELAY 마다 저절로 넘어갑니다. (마우스를 올려도 멈추지 않습니다)
      - 영상을 보는 동안만 멈추고, 영상이 끝나면 기획전 장으로 넘어갑니다.
      - 점 옆의 멈춤 버튼으로 자동 넘김을 멈추거나 다시 켤 수 있습니다.
@@ -1056,6 +1082,40 @@
   var slideIndex = 0;
   var slideTimer = null;
   var autoPaused = false;   // 멈춤 버튼으로 멈췄는지
+
+  /* 홍보영상 자동 재생
+     - 브라우저는 소리가 켜진 영상의 자동 재생을 막으므로, 소리 없이 재생하고 "소리 켜기" 버튼을 보여줍니다.
+     - 데이터 절약 모드이거나 움직임 줄이기 설정이면 자동 재생하지 않습니다. (재생 버튼으로 볼 수 있습니다) */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+
+  function autoplayPromo() {
+    if (reduceMotion || saveData) {
+      return;
+    }
+    var video = document.getElementById("promoVideo");
+    if (video.ended) {
+      video.currentTime = 0;   // 끝까지 본 영상은 처음부터
+    }
+    if (!video.paused) {
+      return;
+    }
+    video.muted = true;
+    var p = video.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        // 브라우저가 자동 재생을 막으면 재생 버튼이 그대로 보입니다.
+      });
+    }
+  }
+
+  function unmutePromo() {
+    var video = document.getElementById("promoVideo");
+    video.muted = false;
+    if (video.paused) {
+      video.play();
+    }
+  }
 
   // n 번째 장을 보여줍니다. byUser 는 사람이 직접 넘겼는지 (그러면 자동 넘김 시간을 처음부터 다시 셉니다)
   function goSlide(n, byUser) {
@@ -1075,9 +1135,11 @@
       }
     }
 
-    // 영상 장을 떠나면 영상을 멈춥니다.
+    // 영상 장이 보이면 영상을 자동 재생하고, 떠나면 멈춥니다.
     var video = document.getElementById("promoVideo");
-    if (slideIndex !== 0 && !video.paused) {
+    if (slideIndex === 0) {
+      autoplayPromo();
+    } else if (!video.paused) {
       video.pause();
     }
 
@@ -1111,20 +1173,28 @@
     var slider = document.querySelector(".hero-slider");
     var video = document.getElementById("promoVideo");
     var playBtn = document.getElementById("promoPlay");
+    var soundBtn = document.getElementById("promoSound");
 
     // 영상 : 재생하면 큰 재생 버튼을 숨기고 자동 넘김을 멈춥니다. 끝나면 기획전 장으로 넘어갑니다.
+    // 소리 없이 재생 중일 때만 "소리 켜기" 버튼을 보여줍니다.
     video.addEventListener("play", function () {
       playBtn.hidden = true;
+      soundBtn.hidden = !video.muted;
       clearInterval(slideTimer);
       slideTimer = null;
     });
     video.addEventListener("pause", function () {
       playBtn.hidden = false;
+      soundBtn.hidden = true;
       restartSlideTimer();
     });
     video.addEventListener("ended", function () {
       playBtn.hidden = false;
+      soundBtn.hidden = true;
       goSlide(1, true);
+    });
+    video.addEventListener("volumechange", function () {
+      soundBtn.hidden = !(video.muted && !video.paused);
     });
 
     // 휴대폰 : 손가락으로 좌우로 밀어 넘깁니다.
