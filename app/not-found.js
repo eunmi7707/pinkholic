@@ -17,7 +17,8 @@ export default function NotFound() {
         padding: 24,
       }}
     >
-      <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 34, letterSpacing: "0.42em", margin: 0 }}>PINKHOLIC</p>
+      <img src="/logo.png" alt="" width={72} height={72} />
+      <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 34, letterSpacing: "0.42em", paddingLeft: "0.42em", margin: 0 }}>PINKHOLIC</p>
       <p style={{ margin: 0, color: "#6b675f" }}>찾으시는 페이지가 없습니다.</p>
       <a
         href="/"

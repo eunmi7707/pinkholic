@@ -1,0 +1,42 @@
+# 핑크홀릭 - GitHub Pages 자동 배포
+# main 에 올리면 public 폴더(쇼핑몰 화면)를 https://eunmi7707.github.io/pinkholic/ 에 배포합니다.
+# (Vercel 은 같은 저장소를 Next.js 로 따로 배포합니다.)
+
+name: GitHub Pages 배포
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 배포가 겹치면 마지막 것만 남깁니다.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 코드 가져오기
+        uses: actions/checkout@v4
+
+      - name: Pages 준비
+        uses: actions/configure-pages@v5
+
+      - name: public 폴더 올리기
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: 배포
+        id: deployment
+        uses: actions/deploy-pages@v4
