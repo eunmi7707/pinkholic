@@ -158,17 +158,46 @@ function logout() {
 
 /* 상품 목록을 Supabase 의 products 표에서 불러와 PRODUCTS 에 채웁니다.
    다 불러오면 done(true), 불러오지 못하면 done(false) 를 부릅니다. */
+var PRODUCTS_TIMEOUT = 8000;   // 8초 안에 답이 없으면 비상용 목록을 씁니다.
+
 function loadProducts(done) {
+  var finished = false;
+
+  // Supabase 에 연결하지 못하면 products.js 의 비상용 목록(BACKUP_PRODUCTS)을 보여줍니다.
+  function useBackup(reason) {
+    if (finished) {
+      return;
+    }
+    finished = true;
+    clearTimeout(timer);
+    if (typeof BACKUP_PRODUCTS !== "undefined" && BACKUP_PRODUCTS.length > 0) {
+      console.warn("[핑크홀릭] Supabase 상품을 불러오지 못해 비상용 상품 목록을 보여줍니다. (" + reason + ")");
+      PRODUCTS = BACKUP_PRODUCTS.slice();
+      done(true);
+    } else {
+      done(false);
+    }
+  }
+
+  var timer = setTimeout(function () {
+    useBackup("응답 없음");
+  }, PRODUCTS_TIMEOUT);
+
   if (!sb) {
-    done(false);
+    useBackup("Supabase 도구 없음");
     return;
   }
 
   sb.from("products").select("*").order("sort_order").then(function (res) {
     if (res.error || !res.data) {
-      done(false);
+      useBackup(res.error ? res.error.message : "빈 응답");
       return;
     }
+    if (finished) {
+      return;   // 이미 비상용 목록으로 화면을 그렸으면 그대로 둡니다.
+    }
+    finished = true;
+    clearTimeout(timer);
 
     PRODUCTS = [];
     for (var i = 0; i < res.data.length; i++) {
@@ -189,7 +218,7 @@ function loadProducts(done) {
     }
     done(true);
   }, function () {
-    done(false);
+    useBackup("연결 실패");
   });
 }
 
